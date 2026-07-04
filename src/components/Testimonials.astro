@@ -1,0 +1,257 @@
+---
+import { reviews } from "../data/reviews.js";
+import { clinic } from "../data/clinic.js";
+
+const renderStars = (rating: number) => "★".repeat(rating) + "☆".repeat(5 - rating);
+---
+
+<div class="testimonials">
+  <div class="testimonials__head">
+    <div>
+      <span class="eyebrow">Patient stories</span>
+      <h2>What patients say</h2>
+    </div>
+    <div class="testimonials__badge">
+      <span class="testimonials__badge-score">{clinic.google.rating.toFixed(1)}</span>
+      <div>
+        <span class="stars" aria-hidden="true">{renderStars(5)}</span>
+        <p class="testimonials__badge-count">{clinic.google.reviewCount} Google Reviews</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="testimonials__viewport" id="testimonialViewport">
+    <div class="testimonials__track" id="testimonialTrack">
+      {
+        reviews.map((review) => (
+          <article class="testimonial-card panel">
+            <span class="stars" aria-label={`${review.rating} out of 5 stars`}>{renderStars(review.rating)}</span>
+            <p class="testimonial-card__text">&ldquo;{review.text}&rdquo;</p>
+            <div class="testimonial-card__meta">
+              <span class="testimonial-card__name">{review.name}</span>
+              <span class="testimonial-card__time">{review.timeAgo} · Google</span>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+
+  <div class="testimonials__controls">
+    <button class="testimonials__arrow" id="testimonialPrev" aria-label="Previous review">‹</button>
+    <div class="testimonials__dots" id="testimonialDots"></div>
+    <button class="testimonials__arrow" id="testimonialNext" aria-label="Next review">›</button>
+  </div>
+
+  <div class="testimonials__footer">
+    <a href={clinic.google.reviewsUrl} target="_blank" rel="noopener noreferrer" class="testimonials__link">
+      Read more reviews on Google →
+    </a>
+  </div>
+</div>
+
+<style>
+  .testimonials__head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 40px;
+  }
+
+  .testimonials__badge {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--panel);
+    border: 1px solid var(--panel-border);
+    border-radius: var(--radius);
+    padding: 14px 20px;
+  }
+
+  .testimonials__badge-score {
+    font-family: var(--serif);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent-dark);
+  }
+
+  .testimonials__badge-count {
+    margin: 2px 0 0;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+  }
+
+  .testimonials__viewport {
+    overflow: hidden;
+  }
+
+  .testimonials__track {
+    display: flex;
+    gap: 24px;
+    transition: transform 0.4s ease;
+  }
+
+  .testimonial-card {
+    flex: 0 0 100%;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  @media (min-width: 720px) {
+    .testimonial-card {
+      flex: 0 0 calc(50% - 12px);
+    }
+  }
+
+  @media (min-width: 1080px) {
+    .testimonial-card {
+      flex: 0 0 calc(33.333% - 16px);
+    }
+  }
+
+  .testimonial-card__text {
+    color: var(--ink-soft);
+    font-size: 0.98rem;
+    margin: 0;
+    flex-grow: 1;
+  }
+
+  .testimonial-card__meta {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .testimonial-card__name {
+    font-weight: 600;
+  }
+
+  .testimonial-card__time {
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+    opacity: 0.8;
+  }
+
+  .testimonials__controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 28px;
+  }
+
+  .testimonials__arrow {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--panel-border);
+    background: var(--white);
+    font-size: 1.4rem;
+    line-height: 1;
+    cursor: pointer;
+    color: var(--ink);
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+
+  .testimonials__arrow:hover {
+    background: var(--accent);
+    color: var(--white);
+  }
+
+  .testimonials__dots {
+    display: flex;
+    gap: 8px;
+  }
+
+  .testimonials__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--panel-border);
+    border: none;
+    cursor: pointer;
+    padding: 0;
+  }
+
+  .testimonials__dot.is-active {
+    background: var(--accent);
+  }
+
+  .testimonials__footer {
+    text-align: center;
+    margin-top: 32px;
+  }
+
+  .testimonials__link {
+    font-weight: 600;
+    color: var(--accent-dark);
+  }
+
+  .testimonials__link:hover {
+    text-decoration: underline;
+  }
+</style>
+
+<script>
+  const track = document.getElementById("testimonialTrack");
+  const dotsWrap = document.getElementById("testimonialDots");
+  const prevBtn = document.getElementById("testimonialPrev");
+  const nextBtn = document.getElementById("testimonialNext");
+
+  if (track && dotsWrap && prevBtn && nextBtn) {
+    const cards = Array.from(track.children) as HTMLElement[];
+    let index = 0;
+    let perView = 1;
+
+    const updatePerView = () => {
+      const width = window.innerWidth;
+      perView = width >= 1080 ? 3 : width >= 720 ? 2 : 1;
+    };
+
+    const maxIndex = () => Math.max(0, cards.length - perView);
+
+    const renderDots = () => {
+      dotsWrap.innerHTML = "";
+      const dotCount = maxIndex() + 1;
+      for (let i = 0; i < dotCount; i++) {
+        const dot = document.createElement("button");
+        dot.className = "testimonials__dot" + (i === index ? " is-active" : "");
+        dot.setAttribute("aria-label", `Go to slide ${i + 1}`);
+        dot.addEventListener("click", () => goTo(i));
+        dotsWrap.appendChild(dot);
+      }
+    };
+
+    const goTo = (i: number) => {
+      index = Math.max(0, Math.min(i, maxIndex()));
+      const cardWidth = cards[0].getBoundingClientRect().width + 24;
+      track.style.transform = `translateX(-${index * cardWidth}px)`;
+      renderDots();
+    };
+
+    prevBtn.addEventListener("click", () => goTo(index - 1));
+    nextBtn.addEventListener("click", () => goTo(index + 1));
+
+    window.addEventListener("resize", () => {
+      updatePerView();
+      goTo(Math.min(index, maxIndex()));
+    });
+
+    updatePerView();
+    renderDots();
+
+    let autoplay = setInterval(() => {
+      goTo(index >= maxIndex() ? 0 : index + 1);
+    }, 6000);
+
+    track.addEventListener("mouseenter", () => clearInterval(autoplay));
+    track.addEventListener("mouseleave", () => {
+      autoplay = setInterval(() => {
+        goTo(index >= maxIndex() ? 0 : index + 1);
+      }, 6000);
+    });
+  }
+</script>

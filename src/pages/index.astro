@@ -1,0 +1,254 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Icon from "../components/Icon.astro";
+import Testimonials from "../components/Testimonials.astro";
+import CTABanner from "../components/CTABanner.astro";
+import { clinic } from "../data/clinic.js";
+import { services } from "../data/services.js";
+
+const whyChoose = [
+  {
+    title: "10,000+ patients treated",
+    text: "A decade of focused experience in laparoscopic and laser surgery across Gwalior.",
+  },
+  {
+    title: "Minimally invasive first",
+    text: "Laser and laparoscopic techniques chosen wherever possible for less pain and faster recovery.",
+  },
+  {
+    title: "Insurance & Ayushman Bharat",
+    text: "Cashless treatment accepted so cost never stands between you and care.",
+  },
+  {
+    title: "Care that continues after surgery",
+    text: "Clear guidance on recovery, diet and lifestyle so problems don't come back.",
+  },
+];
+---
+
+<Layout title={`${clinic.doctorName} — ${clinic.specialty} | ${clinic.name}`}>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero__inner">
+      <div class="hero__copy">
+        <span class="eyebrow">{clinic.name}, Gwalior</span>
+        <h1>{clinic.doctorName}, {clinic.credentials}</h1>
+        <p class="lede">{clinic.specialty} — {clinic.tagline}.</p>
+        <div class="hero__actions">
+          <a href="/contact#book" class="btn btn--primary">Book Appointment</a>
+          <a href={`tel:${clinic.phonePrimary}`} class="btn btn--outline">Call Now</a>
+        </div>
+      </div>
+      <div class="hero__media">
+        <img src="/images/doctor.jpg" alt={`${clinic.doctorName}, ${clinic.credentials}`} />
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust strip -->
+  <section class="trust-strip">
+    <div class="container trust-strip__inner">
+      <div class="trust-strip__rating">
+        <span class="stars" aria-hidden="true">★★★★★</span>
+        <strong>{clinic.google.rating} ★</strong>
+        <span>— {clinic.google.reviewCount} Google Reviews</span>
+      </div>
+      <div class="trust-strip__stats">
+        <div class="stat">
+          <strong>{clinic.stats.patientsTreated}</strong>
+          <span>Patients treated</span>
+        </div>
+        <div class="stat">
+          <strong>{clinic.stats.conditionsTreated}</strong>
+          <span>Conditions treated</span>
+        </div>
+        <div class="stat">
+          <strong>{clinic.credentials}</strong>
+          <span>Qualification</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">What we treat</span>
+      <h2>Surgical care, close to home</h2>
+      <p class="lede">Focused expertise across the conditions we see most often, using minimally invasive techniques wherever possible.</p>
+
+      <div class="grid grid--3 services-grid">
+        {
+          services.map((service) => (
+            <div class="service-card panel">
+              <div class="service-card__icon">
+                <Icon name={service.icon} />
+              </div>
+              <h3>{service.title}</h3>
+              <p>{service.description}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section section--alt">
+    <div class="container">
+      <Testimonials />
+    </div>
+  </section>
+
+  <!-- Why choose us -->
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">Why patients choose us</span>
+      <h2>Care built around you</h2>
+
+      <div class="grid grid--4 why-grid">
+        {
+          whyChoose.map((item) => (
+            <div class="why-card">
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CTABanner />
+</Layout>
+
+<style>
+  .hero {
+    padding: 56px 0 var(--section-gap);
+  }
+
+  .hero__inner {
+    display: grid;
+    gap: 40px;
+    align-items: center;
+  }
+
+  @media (min-width: 900px) {
+    .hero__inner {
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 56px;
+    }
+  }
+
+  .hero__copy h1 {
+    margin-bottom: 0.3em;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 12px;
+  }
+
+  .hero__media img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-md);
+  }
+
+  .trust-strip {
+    background: var(--panel);
+    border-top: 1px solid var(--panel-border);
+    border-bottom: 1px solid var(--panel-border);
+    padding: 32px 0;
+  }
+
+  .trust-strip__inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .trust-strip__rating {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.98rem;
+  }
+
+  .trust-strip__stats {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .stat strong {
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    color: var(--accent-dark);
+  }
+
+  .stat span {
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+  }
+
+  .services-grid {
+    margin-top: 48px;
+  }
+
+  .service-card {
+    padding: 28px;
+  }
+
+  .service-card__icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    background: var(--accent-soft);
+    color: var(--accent-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 18px;
+  }
+
+  .service-card h3 {
+    margin-bottom: 0.4em;
+  }
+
+  .service-card p {
+    color: var(--ink-soft);
+    margin: 0;
+    font-size: 0.95rem;
+  }
+
+  .why-grid {
+    margin-top: 48px;
+  }
+
+  .why-card {
+    padding: 8px 0;
+    border-top: 2px solid var(--accent);
+  }
+
+  .why-card h3 {
+    margin-top: 16px;
+  }
+
+  .why-card p {
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+    margin: 0;
+  }
+</style>

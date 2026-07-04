@@ -1,0 +1,208 @@
+---
+import Layout from "../layouts/Layout.astro";
+import CTABanner from "../components/CTABanner.astro";
+import { clinic } from "../data/clinic.js";
+
+const credentials = [
+  { label: "MBBS", detail: "Bachelor of Medicine, Bachelor of Surgery" },
+  { label: "MS", detail: "Master of Surgery" },
+  { label: "Specialization", detail: "General, Laparoscopic & Laser Surgery" },
+];
+
+const values = [
+  {
+    title: "Minimally invasive, by default",
+    text: "Laparoscopic and laser techniques are used wherever they are the safer, less painful option — open surgery only when it's truly needed.",
+  },
+  {
+    title: "No unnecessary procedures",
+    text: "Every treatment plan starts with an honest assessment of grade and severity, not a default to surgery.",
+  },
+  {
+    title: "Recovery doesn't end at discharge",
+    text: "Clear diet and lifestyle guidance after surgery, so problems are far less likely to return.",
+  },
+  {
+    title: "Care shouldn't be unaffordable",
+    text: "Cashless treatment through insurance, TPA services and Ayushman Bharat (PM-JAY) is accepted.",
+  },
+];
+---
+
+<Layout title={`About ${clinic.doctorName} | ${clinic.name}`}>
+  <!-- Bio -->
+  <section class="section about-hero">
+    <div class="container about-hero__inner">
+      <img src="/images/doctor.jpg" alt={clinic.doctorName} class="about-hero__photo" />
+      <div>
+        <span class="eyebrow">About the surgeon</span>
+        <h1>{clinic.doctorName}, {clinic.credentials}</h1>
+        <p class="lede">{clinic.specialty}</p>
+        <p>
+          Dr. Shubham Gupta has treated over {clinic.stats.patientsTreated} patients at {clinic.name} in Gwalior,
+          focusing on general, laparoscopic and laser surgery. His approach favours minimally invasive
+          techniques — laparoscopic and laser procedures for gallstones, hernia, piles, fissure, fistula
+          and appendix — chosen for shorter recovery times and less post-operative pain wherever they are
+          medically appropriate.
+        </p>
+        <p>
+          Patients consistently describe him as approachable and thorough: explaining the diagnosis clearly,
+          discussing the actual options rather than defaulting to surgery, and staying available through
+          recovery. Many appreciate that he also shares patient education content, helping people understand
+          their condition and treatment before they ever step into the clinic.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Credentials -->
+  <section class="section section--alt">
+    <div class="container">
+      <span class="eyebrow">Qualifications</span>
+      <h2>Education & specialization</h2>
+      <div class="credential-list">
+        {
+          credentials.map((c) => (
+            <div class="credential-item">
+              <span class="credential-item__label">{c.label}</span>
+              <span class="credential-item__detail">{c.detail}</span>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Clinic photos -->
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">The clinic</span>
+      <h2>{clinic.name}</h2>
+      <p class="lede">Located on Hospital Road, Lashkar — a focused surgical clinic set up for laparoscopic and laser procedures.</p>
+      <div class="clinic-photos">
+        <img src="/images/doctor.jpg" alt={`${clinic.doctorName} at ${clinic.name}`} />
+        <div class="clinic-photos__note panel">
+          <p>More photos of the clinic, OT and team will be added here as they become available.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission / values -->
+  <section class="section section--alt">
+    <div class="container">
+      <span class="eyebrow">Our approach</span>
+      <h2>What guides how we treat you</h2>
+      <div class="grid grid--2 values-grid">
+        {
+          values.map((v) => (
+            <div class="value-card panel">
+              <h3>{v.title}</h3>
+              <p>{v.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CTABanner
+    heading="Have a question before you book?"
+    subtext={`Call ${clinic.phonePrimaryDisplay} directly — Dr. Gupta's team is happy to help you decide next steps.`}
+  />
+</Layout>
+
+<style>
+  .about-hero__inner {
+    display: grid;
+    gap: 40px;
+  }
+
+  @media (min-width: 860px) {
+    .about-hero__inner {
+      grid-template-columns: 320px 1fr;
+      align-items: start;
+    }
+  }
+
+  .about-hero__photo {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-md);
+  }
+
+  .credential-list {
+    margin-top: 40px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .credential-item {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--panel-border);
+  }
+
+  .credential-item__label {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 1.15rem;
+    color: var(--accent-dark);
+    min-width: 140px;
+  }
+
+  .credential-item__detail {
+    color: var(--ink-soft);
+  }
+
+  .clinic-photos {
+    margin-top: 40px;
+    display: grid;
+    gap: 24px;
+  }
+
+  @media (min-width: 720px) {
+    .clinic-photos {
+      grid-template-columns: 1fr 1fr;
+      align-items: stretch;
+    }
+  }
+
+  .clinic-photos img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+
+  .clinic-photos__note {
+    display: flex;
+    align-items: center;
+    padding: 32px;
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+  }
+
+  .values-grid {
+    margin-top: 40px;
+  }
+
+  .value-card {
+    padding: 28px;
+  }
+
+  .value-card h3 {
+    margin-bottom: 0.4em;
+  }
+
+  .value-card p {
+    color: var(--ink-soft);
+    margin: 0;
+    font-size: 0.95rem;
+  }
+</style>
